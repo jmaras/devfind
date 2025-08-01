@@ -40,21 +40,23 @@ Visit <http://localhost:5000> to access the application.
 
 ## 📁 Project Structure
 
-devfind/
-├── app.py                    # Main Flask application
-├── skills.py                 # Skill categories configuration
-├── devfind.db                # SQLite database
-├── templates/                # Jinja2 templates
-│   ├── index.html            # Homepage
-│   ├── layout.html           # Base template
-│   ├── login.html            # User login
-│   ├── profile.html          # User profile management
-│   ├── register.html         # User registration
-│   ├── search_results.html   # Developer search results
-│   ├── search.html           # Developer search
-│   └── user_profile.html     # Other users view
-└── static/
-    └── styles.css            # Custom styling
+**Core Files:**
+- `app.py` - Main Flask application
+- `skills.py` - Skill categories configuration  
+- `devfind.db` - SQLite database
+
+**Templates:**
+- `templates/layout.html` - Base template
+- `templates/index.html` - Homepage
+- `templates/register.html` - User registration
+- `templates/login.html` - User login
+- `templates/profile.html` - User profile management
+- `templates/search.html` - Developer search
+- `templates/search_results.html` - Developer search results
+- `templates/user_profile.html` - Other users view
+
+**Static Files:**
+- `static/styles.css` - Custom styling
 
 ## 🎯 How It Works
 
