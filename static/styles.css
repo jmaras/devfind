@@ -1,0 +1,21 @@
+.category-columns {
+  display: grid;
+  /* AI usage disclaimer: ChatGPT suggested to use auto-fit with minmax to create responsive columns */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.category-column {
+  background-color: var(--surface);
+  border-radius: var(--border-radius);
+  padding: 0.75rem;
+  /* AI usage disclaimer: ChatGPT suggested subtle card-like shadow */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.category-column strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.category-column .form-check {
+  margin-bottom: 0.25rem;
+}

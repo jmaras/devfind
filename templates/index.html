@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<div class="jumbotron">
+  <h1 class="display-4">Welcome to <strong>devfind</strong></h1>
+  <p class="lead">Find developers or showcase your skills.</p>
+  <hr class="my-4">
+  {% if session.user_id %}
+    <a href="{{ url_for('search') }}" class="btn btn-primary btn-lg mr-2">
+      Search Developers
+    </a>
+    <a href="{{ url_for('profile') }}" class="btn btn-secondary btn-lg">
+      Edit Your Skillset
+    </a>
+  {% else %}
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg mr-2">
+      Get Started
+    </a>
+  {% endif %}
+</div>
+{% endblock %}

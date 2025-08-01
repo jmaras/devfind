@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% block title %}My Profile{% endblock %}
+{% block body %}
+<h2 class="mb-4">{{ username }}’s Profile</h2>
+
+<form method="post">
+
+  <div class="mb-4">
+    <label for="name" class="form-label">Full Name</label>
+    <input type="text"
+           id="name"
+           name="name"
+           class="form-control"
+           placeholder="Your full name"
+           value="{{ name or '' }}">
+  </div>
+
+  <div class="mb-4">
+    <label for="about" class="form-label">About Me</label>
+    <textarea class="form-control" id="about" name="about" rows="4"
+      placeholder="Tell us who you are in a couple of sentences: your role, passions and what makes you tick…">{{ about or "" }}
+    </textarea>
+  </div>
+
+  <div class="mb-4">
+    <label for="availability" class="form-label">Availability</label>
+    <input type="text" id="availability" name="availability"
+           class="form-control"
+           placeholder="e.g. Full-time, Part-time, Freelance"
+           value="{{ availability or "" }}">
+  </div>
+
+  <h4>Contact Information</h4>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label for="phone" class="form-label">Phone</label>
+      <input type="tel" id="phone" name="phone"
+             class="form-control"
+             placeholder="+49 171 1234567"
+             value="{{ phone or "" }}">
+    </div>
+    <div class="col-md-4">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" id="email" name="email"
+             class="form-control"
+             placeholder="you@example.com"
+             value="{{ email or "" }}">
+    </div>
+    <div class="col-md-4">
+      <label for="github_url" class="form-label">GitHub Profile</label>
+      <input type="url" id="github_url" name="github_url"
+             class="form-control"
+             placeholder="https://github.com/username"
+             value="{{ github_url or "" }}">
+    </div>
+  </div>
+
+  <!-- AI usage disclaimer: ChatGPT recommended grid-based category-columns for skills -->
+  <h4>Your Skills</h4>
+  <div class="category-columns mb-4">
+    {% for category, skills_list in categories.items() %}
+      <div class="category-column">
+        <strong>{{ category }}</strong>
+        {% for skill in skills_list|sort %}
+          <div class="form-check">
+            <input class="form-check-input"
+                   type="checkbox"
+                   id="skill-{{ skill|lower|replace(' ', '-') }}"
+                   name="skills"
+                   value="{{ skill }}"
+                   {% if skill in skills %}checked{% endif %}>
+            <label class="form-check-label small"
+                   for="skill-{{ skill|lower|replace(' ', '-') }}">
+              {{ skill }}
+            </label>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn-success">Save Profile</button>
+</form>
+{% endblock %}

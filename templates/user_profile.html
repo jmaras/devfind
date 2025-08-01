@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}{{ username }}{% endblock %}
+{% block body %}
+<h2>{{ username }}’s Profile</h2>
+
+{% if name %}
+  <h4>Name</h4>
+  <p>{{ name }}</p>
+{% endif %}
+
+{% if about %}
+  <h4>About Me</h4>
+  <p>{{ about }}</p>
+{% endif %}
+
+{% if availability %}
+  <h4>Availability</h4>
+  <p>{{ availability }}</p>
+{% endif %}
+
+{% if phone or email or github_url %}
+  <h4>Contact Information</h4>
+  <ul class="list-unstyled mb-4">
+    {% if phone %}
+      <li><strong>Phone:</strong> {{ phone }}</li>
+    {% endif %}
+    {% if email %}
+      <li><strong>Email:</strong>
+        <a href="mailto:{{ email }}">{{ email }}</a>
+      </li>
+    {% endif %}
+    {% if github_url %}
+      <li><strong>GitHub:</strong>
+        <a href="{{ github_url }}" target="_blank" rel="noopener">
+          {{ github_url }}
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+{% endif %}
+
+<h4>Skills</h4>
+<div class="mb-4">
+  {% for skill in skills|sort %}
+    <span class="badge bg-primary rounded-pill me-1 mb-1">
+      {{ skill }}
+    </span>
+  {% endfor %}
+</div>
+{% endblock %}
